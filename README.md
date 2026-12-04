@@ -1,4 +1,4 @@
-🎨 Nome do Projeto - Frontend
+🎨 Doações - Frontend
 
 > Breve descrição sobre a interface da aplicação, funcionalidades principais para o usuário final e qual API/Backend ela consome.
 
