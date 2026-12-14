@@ -1,122 +1,144 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import './App.css';
+import type { MuralBrick } from './types/donation';
+import { Navbar } from './components/Navbar';
+import { HeroSection } from './components/HeroSection';
+import { HowToDonate } from './components/HowToDonate';
+import { MuralAndVolunteer } from './components/MuralAndVolunteer';
+import { MoneyDonationModal } from './components/MoneyDonationModal';
+import { ItemDonationModal } from './components/ItemDonationModal';
 
-function App() {
-  const [count, setCount] = useState(0)
+const INITIAL_BRICKS: MuralBrick[] = [
+  {
+    id: '1',
+    name: 'Marina A.',
+    message: 'Toda criança merece um lugar seguro para sonhar.',
+    amount: 150,
+    color: 'navy',
+  },
+  {
+    id: '2',
+    name: 'João e Rita',
+    message: 'Com carinho, para que essa casa continue acolhendo.',
+    amount: 250,
+    color: 'green',
+  },
+  {
+    id: '3',
+    name: 'Anônimo',
+    message: 'Um pequeno gesto pode abrir grandes caminhos.',
+    amount: 50,
+    color: 'navy',
+  },
+  {
+    id: '4',
+    name: 'Clara M.',
+    message: 'Que nunca faltem afeto, cuidado e oportunidades.',
+    amount: 50,
+    color: 'teal',
+  },
+  {
+    id: '5',
+    name: 'Pedro L.',
+    message: 'Obrigado por transformarem tantas histórias.',
+    amount: 80,
+    color: 'green',
+  },
+  {
+    id: '6',
+    name: 'Família Souza',
+    message: 'Juntos, a gente constrói um futuro mais bonito.',
+    amount: 300,
+    color: 'navy',
+  },
+];
+
+export function App() {
+  const [activeSection, setActiveSection] = useState<
+    'inicio' | 'como-doar' | 'mural' | 'participe'
+  >('inicio');
+  const [bricks, setBricks] = useState<MuralBrick[]>(INITIAL_BRICKS);
+  const [moneyModalOpen, setMoneyModalOpen] = useState(false);
+  const [selectedAmount, setSelectedAmount] = useState(30);
+  const [deliveryModalOpen, setDeliveryModalOpen] = useState(false);
+
+  const handleNavigate = (
+    section: 'inicio' | 'como-doar' | 'mural' | 'participe'
+  ) => {
+    setActiveSection(section);
+    const element = document.getElementById(section);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const openMoneyModal = (amount = 30) => {
+    setSelectedAmount(amount);
+    setMoneyModalOpen(true);
+  };
+
+  const handleCompleteDonation = (data: {
+    amount: number;
+    name: string;
+    message: string;
+    showOnMural: boolean;
+  }) => {
+    if (data.showOnMural) {
+      const colors: MuralBrick['color'][] = ['navy', 'green', 'teal'];
+      const nextColor = colors[bricks.length % colors.length];
+      setBricks((prev) => [
+        ...prev,
+        {
+          id: String(Date.now()),
+          name: data.name,
+          message: data.message,
+          amount: data.amount,
+          color: nextColor,
+        },
+      ]);
+    }
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app-wrapper">
+      <Navbar
+        activeSection={activeSection}
+        onNavigate={handleNavigate}
+        onOpenAccess={() => alert('Tela de Acesso administrativo em breve!')}
+      />
 
-      <div className="ticks"></div>
+      <main>
+        <HeroSection
+          bricks={bricks}
+          onDonateClick={() => handleNavigate('como-doar')}
+          onVolunteerClick={() => handleNavigate('participe')}
+          onViewMuralClick={() => handleNavigate('mural')}
+        />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <HowToDonate
+          onSelectAmount={(amount) => openMoneyModal(amount)}
+          onOpenDeliveryModal={() => setDeliveryModalOpen(true)}
+        />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <MuralAndVolunteer
+          bricks={bricks}
+          onReserveBrick={() => openMoneyModal(30)}
+        />
+      </main>
+
+      <MoneyDonationModal
+        isOpen={moneyModalOpen}
+        initialAmount={selectedAmount}
+        onClose={() => setMoneyModalOpen(false)}
+        onCompleteDonation={handleCompleteDonation}
+      />
+
+      <ItemDonationModal
+        isOpen={deliveryModalOpen}
+        onClose={() => setDeliveryModalOpen(false)}
+      />
+    </div>
+  );
 }
 
-export default App
+export default App;
