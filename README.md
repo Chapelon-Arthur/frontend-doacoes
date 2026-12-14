@@ -15,9 +15,13 @@
 * **Testes:** Vitest / Jest / Cypress / Playwright
 * **Build Tool:** Vite / Webpack / Turbopack
 
+<<<<<<< HEAD
 ---
 
 ## 📋 Pré-requisitos
+=======
+EStrutura de pastas
+>>>>>>> f3f6439 (inicio)
 
 Antes de começar, certifique-se de ter instalado em sua máquina:
 * [Git](https://git-scm.com/)
