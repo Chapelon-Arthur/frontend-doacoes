@@ -25,8 +25,10 @@ export function VolunteerSection() {
               <div className="success-circle">✓</div>
               <h4>Cadastro recebido!</h4>
               <p>
-                Obrigado por se disponibilizar. Nossa equipe entrará em contato
+
+                Nossa equipe entrará em contato
                 em breve.
+                
               </p>
               <button className="btn-primary-green" onClick={startNewRegistration}>
                 Enviar outro cadastro
